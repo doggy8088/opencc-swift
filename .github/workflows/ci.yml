@@ -22,6 +22,12 @@ jobs:
         # -warnings-as-errors：零警告常規由 CI 把關，任何 compiler warning 都讓 CI 紅燈
         run: swift test -Xswiftc -warnings-as-errors
 
+      - name: Build library for iOS
+        # swift test 只編譯 macOS；這一步擋下 iOS SDK 沒有的 API（例如 XMLDocument）
+        run: >-
+          xcodebuild build -scheme OpenCCSwift -destination 'generic/platform=iOS'
+          CODE_SIGNING_ALLOWED=NO SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
+
   release:
     needs: test
     if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)

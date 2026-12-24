@@ -435,6 +435,8 @@ public enum OpenCC {
     }
 }
 
+// XMLDocument 只有 macOS（含 Mac Catalyst）與 FoundationXML（Linux、Windows）提供，iOS、tvOS、watchOS、visionOS 的 SDK 沒有。
+#if os(macOS) || targetEnvironment(macCatalyst) || canImport(FoundationXML)
 public final class HtmlConverter {
     private let converter: Converter
     private var document: XMLDocument
@@ -538,3 +540,4 @@ public final class HtmlConverter {
         return classValue.split(whereSeparator: { $0.isWhitespace }).contains("ignore-opencc")
     }
 }
+#endif

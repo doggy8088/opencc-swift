@@ -1,5 +1,29 @@
 # 變更記錄
 
+## 0.1.7
+
+修正套件無法在 iOS、tvOS、watchOS、visionOS 編譯的問題。字典與轉換結果沒有變更。
+
+問題原因：
+
+- `HtmlConverter` 使用 `XMLDocument`，這四個平台的 SDK 沒有這個型別，整個套件因此編譯失敗，只需要文字轉換的 App 也無法使用。
+
+變更內容：
+
+- `HtmlConverter` 只在有 `XMLDocument` 的平台編譯：macOS（含 Mac Catalyst），以及由 FoundationXML 提供它的 Linux 與 Windows。它在 macOS 與 Linux 的 API 與行為不變。
+- iOS、tvOS、watchOS、visionOS 沒有 `HtmlConverter`，其他 API 都可以使用。
+- CI 新增 iOS 編譯檢查，失敗時不會發布。
+
+驗證與限制：
+
+- macOS 與 Mac Catalyst 各 23 項測試通過；iOS 模擬器 22 項通過，不含 `HtmlConverter` 的測試。
+- iOS、tvOS、watchOS、visionOS 的實機與模擬器目標都編譯成功。
+- Linux 只驗證過編譯，沒有執行測試；Windows 尚未驗證。
+
+Swift 專案變更：
+
+- 將 VERSION 提升為 0.1.7。
+
 ## 0.1.6
 
 修正正體或簡繁混用文字再次轉換時把「發明了」寫成「發明瞭」的問題。保留「證明了、說明了、變聰明了」的助詞，並處理「示範了如何、記錄了然後、買了望遠鏡、提出了解決方案」。單獨的「明了」與「了解」仍轉成「明瞭」與「瞭解」。

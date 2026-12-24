@@ -15,6 +15,12 @@
 - 支援 XML-compatible HTML 轉換與還原。
 - MIT 授權，與原 C# OpenCC 專案相同。
 
+## 支援平台
+
+`HtmlConverter` 需要 macOS（含 Mac Catalyst）、Linux 或 Windows，因為 iOS、tvOS、watchOS、visionOS 的 SDK 沒有它使用的 `XMLDocument`。其他功能在 iOS、tvOS、watchOS、visionOS 都可以使用。
+
+CI 在 macOS 執行測試，並編譯 iOS 版函式庫。Linux 只驗證過編譯，Windows 尚未驗證。
+
 ## 新手上路
 
 ### 開發環境需求
@@ -109,6 +115,8 @@ print(converter.convert("a")) // c
 ## XML-compatible HTML 轉換
 
 與 C# 版本一樣，這裡處理的是可被 XML parser 解析的 HTML/XML。會轉換 lang 範圍內的文字節點、`meta[name=description|keywords]` 的 `content`、`img alt`、`input[type=button] value`，略過 `script`、`style` 與 `ignore-opencc` class。
+
+iOS、tvOS、watchOS、visionOS 沒有 `HtmlConverter`，見[支援平台](#支援平台)。
 
 ```swift
 let converter = try OpenCC.converter(from: "hk", to: "cn")

@@ -367,6 +367,7 @@ import Testing
     }
 }
 
+#if os(macOS) || targetEnvironment(macCatalyst) || canImport(FoundationXML)
 @Test func htmlConverterConvertsXmlCompatibleHtmlAndRestores() throws {
     let converter = OpenCC.customConverter("hello HELLO|keywords KEYWORDS")
     let xml = #"<html lang="zh"><head><meta name="description" content="hello"/><meta name="keywords" content="keywords"/></head><body><p>hello</p><img alt="hello"/><input type="button" value="hello"/><input type="text" value="hello"/><div class="ignore-opencc">hello</div><span lang="en">hello</span><script>hello</script><style>hello</style></body></html>"#
@@ -390,3 +391,4 @@ import Testing
     #expect(restored.contains(#"lang="zh""#))
     #expect(restored.contains(">hello</p>"))
 }
+#endif

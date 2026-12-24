@@ -1,5 +1,6 @@
 import OpenCCSwift
 
+#if os(macOS) || targetEnvironment(macCatalyst) || canImport(FoundationXML)
 let converter = try OpenCC.converter(from: "hk", to: "cn")
 let xml = """
 <html lang="zh-HK">
@@ -20,3 +21,6 @@ try html.restore()
 print()
 print("還原後：")
 print(html.xmlString())
+#else
+print("這個平台沒有 XMLDocument，無法使用 HtmlConverter。")
+#endif
