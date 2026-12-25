@@ -142,6 +142,8 @@ swift run HtmlExample
 
 MIT
 
+罕用字對照表取自 Unicode 的 Unihan 資料，授權見 [LICENSE-UNICODE.txt](https://github.com/doggy8088/opencc-swift/blob/main/LICENSE-UNICODE.txt)。
+
 ## 台灣詞彙品質改善
 
 `tw2` / `twp` 的共用詞彙規則、語境限制、測試結果與效能對照，請見 [台灣詞彙品質說明](https://github.com/doggy8088/opencc-rust/blob/main/quality/README.md)。
