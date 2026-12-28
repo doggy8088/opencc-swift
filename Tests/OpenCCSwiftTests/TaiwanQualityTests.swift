@@ -6,13 +6,13 @@ import Testing
     let file = Bundle.module.url(forResource: "taiwan-quality", withExtension: "tsv")!
     let lines = try String(contentsOf: file, encoding: .utf8).split(separator: "\n")
     let cases = Dictionary(grouping: lines.map { $0.split(separator: "\t").map(String.init) }, by: { $0[0] })
-    #expect(Set(cases.keys) == ["t", "tw", "hk", "tw2", "twp"])
+    #expect(Set(cases.keys) == ["t", "tw", "hk", "tw2", "twp", "tw2g"])
     for (route, rows) in cases {
         let c = try OpenCC.converter(from: "cn", to: route)
         for row in rows {
             #expect(c.convert(row[1]) == row[2], "\(route): \(row[1])")
             #expect(c.convert(row[2]) == row[2], "idempotence \(route): \(row[2])")
-            if route == "tw2" || route == "twp" {
+            if ["tw2", "twp", "tw2g"].contains(route) {
                 #expect(!row[2].contains("賬") && !row[2].contains("羣"))
             }
         }

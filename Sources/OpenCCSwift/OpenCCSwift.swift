@@ -245,6 +245,11 @@ public enum Locale {
             DictGroup.fromStrings(DictData.TWVariantsRev, DictData.TWPhrasesCustomRev, tw2QualityPhrasesRev, DictData.TW2TaiRev)
         }
 
+        /// The same words as `tw2`: both write 軟體 and 程式碼.
+        public static var tw2g: DictGroup {
+            tw2
+        }
+
         public static var twp: DictGroup {
             DictGroup.fromStrings(DictData.TWVariantsRev, DictData.TWVariantsRevPhrases, DictData.TWPhrasesRev)
         }
@@ -285,6 +290,11 @@ public enum Locale {
             DictGroup.fromStrings(DictData.TWVariants, DictData.TWPhrasesCustom, tw2QualityPhrases, DictData.TW2Tai, TaiwanQuality.tw2)
         }
 
+        /// `tw2` for general documents: later entries override the `tw2` ones.
+        public static var tw2g: DictGroup {
+            DictGroup.fromStrings(DictData.TWVariants, DictData.TWPhrasesCustom, tw2QualityPhrases, DictData.TW2Tai, TaiwanQuality.tw2, TaiwanQuality.tw2g)
+        }
+
         public static var twp: DictGroup {
             DictGroup.fromStrings(DictData.TWVariants, DictData.TWPhrasesIT, DictData.TWPhrasesName, DictData.TWPhrasesOther, TaiwanQuality.twp)
         }
@@ -300,6 +310,7 @@ public enum Locale {
             "hk": From.hk,
             "tw": From.tw,
             "tw2": From.tw2,
+            "tw2g": From.tw2g,
             "twp": From.twp,
             "jp": From.jp,
         ]
@@ -311,6 +322,7 @@ public enum Locale {
             "hk": To.hk,
             "tw": To.tw,
             "tw2": To.tw2,
+            "tw2g": To.tw2g,
             "twp": To.twp,
             "jp": To.jp,
         ]
@@ -340,6 +352,7 @@ public enum Presets {
                     "hk": Locale.To.hk,
                     "tw": Locale.To.tw,
                     "tw2": Locale.To.tw2,
+                    "tw2g": Locale.To.tw2g,
                     "twp": Locale.To.twp,
                     "jp": Locale.To.jp,
                 ]
@@ -362,6 +375,7 @@ public enum Presets {
                     "hk": Locale.From.hk,
                     "tw": Locale.From.tw,
                     "tw2": Locale.From.tw2,
+                    "tw2g": Locale.From.tw2g,
                     "twp": Locale.From.twp,
                     "jp": Locale.From.jp,
                 ],
