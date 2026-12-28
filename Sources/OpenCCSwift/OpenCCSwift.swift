@@ -251,7 +251,7 @@ public enum Locale {
         }
 
         public static var twp: DictGroup {
-            DictGroup.fromStrings(DictData.TWVariantsRev, DictData.TWVariantsRevPhrases, DictData.TWPhrasesRev)
+            DictGroup.fromStrings(DictData.TWVariantsRev, DictData.TWVariantsRevPhrases, DictData.TWPhrasesRev, TaiwanQuality.twpRev)
         }
 
         public static var jp: DictGroup {
@@ -275,7 +275,7 @@ public enum Locale {
             """
 
         public static var cn: DictGroup {
-            DictGroup.fromStrings(DictData.TSCharacters, DictData.TSPhrases)
+            DictGroup.fromStrings(DictData.TSCharacters, DictData.TSPhrases, TaiwanQuality.toCn)
         }
 
         public static var hk: DictGroup {
@@ -283,7 +283,7 @@ public enum Locale {
         }
 
         public static var tw: DictGroup {
-            DictGroup.fromStrings(DictData.TWVariants)
+            DictGroup.fromStrings(DictData.TWVariants, TaiwanQuality.tw)
         }
 
         public static var tw2: DictGroup {
