@@ -29,6 +29,8 @@ import Testing
     ("tw", "cn", "螢光筆與螢幕，空氣污染，發布", "荧光笔与荧幕，空气污染，发布"),
     ("twp", "cn", "宣布林口區動工，螢光筆", "宣布林口区动工，荧光笔"),
     ("tw2", "cn", "雇主與濕氣，攀岩，虱目魚", "雇主与湿气，攀岩，虱目鱼"),
+    ("tw", "cn", "點擊按鈕扣款，旋鈕扣緊，衣服鈕扣掉了", "点击按钮扣款，旋钮扣紧，衣服纽扣掉了"),
+    ("twp", "cn", "人才回流，匯集，橋梁，拐杖，念書，合家", "人才回流，汇集，桥梁，拐杖，念书，合家"),
     ("jp", "t", "侠と蝉、反乱を放棄、遥かな猪", "俠と蟬、叛亂を拋棄、遙かな豬"),
 ])
 func otherSourcesLeaveNoSimplifiedCharacters(from: String, to: String, source: String, expected: String) throws {
